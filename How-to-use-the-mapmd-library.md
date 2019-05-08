@@ -48,7 +48,7 @@ public class MainActivity extends AppCompatActivity implements OnMapMdReadyCallb
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        MapMd.getInstanceMap(this, "2582e284-1087-421c-baaa-94020703c462");
+        MapMd.getInstanceMap(this, [Api Key](https://map.md/ru/api/));
         setContentView(R.layout.activity_main);
         mapView = findViewById(R.id.mapView);
         mapView.onCreate(savedInstanceState);
