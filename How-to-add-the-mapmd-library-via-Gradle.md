@@ -7,3 +7,10 @@ dependencies {
     implementation 'com.github.Mapmd:MapMd:(INSERT_VERSION_HERE)'
 }
 ```
+>**Gradle dependency**
+```groovy
+allprojects {
+    repositories {
+        maven { url 'https://jitpack.io' }
+    }
+}
