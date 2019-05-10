@@ -6,3 +6,6 @@ Chances are good that you want to get a map up and running in your app as soon a
 1. Include the binaries in your project:
   * [Gradle dependency](How-to-add-the-mapmd-library-via-Gradle)
 2. Walk through the [tutorial](How-to-use-the-mapmd-library)
+
+## Usage Dates
+ * [Search](search-query)
