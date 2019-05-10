@@ -1,4 +1,4 @@
-More information about request,response and other [search street](https://map.md/api/documentation/#search-street-search-get)
+More information about request,response and other [search street](https://map.md/api/documentation/#search-group-get)
 
 ````
    QuerySearch search = new QuerySearch(new QuerySearch.OnCallbackResult() {
