@@ -39,9 +39,9 @@ To take advantage of this behavior, you would typically have to track all in-fli
 Here is an example :
 1. Define object and add it to your requests.
 ```java
-QuerySearch search;  // Assume this exists.
+QuerySearch querySearch;  // Assume this exists.
 
-search.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
+querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
             @Override
             public void onSuccess(JsonObject result) {
              // processing data
@@ -60,8 +60,8 @@ search.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
 @Override
 protected void onStop () {
     super.onStop();
-    if (requestQueue != null) {
-        requestQueue.cancelAll(TAG);
+    if (querySearch != null) {
+        querySearch.onCancelRequest();
     }
 }
 ````
