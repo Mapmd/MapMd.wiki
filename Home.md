@@ -11,5 +11,3 @@ Chances are good that you want to get a map up and running in your app as soon a
  * [Search](Search-street-by-query-string)
  * [Street search with location](search-query-with-location)
  * [Get list of all categories](Get-list-of-all-categories) 
- * [Get all companies from category](Get-all-companies-from-category)
- * [Route](Get-routes)
