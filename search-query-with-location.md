@@ -12,21 +12,22 @@ to your app's manifest. Without this, your app won't be able to connect to the n
 
 You can also handle a single type of event, if that's all you're interested in:
 ```java
-   QuerySearch search = new QuerySearch(new QuerySearch.OnCallbackResult() {
+ QuerySearch search = new QuerySearch(new QuerySearch.OnCallbackLocation() {
             @Override
             public void onSuccess(JsonObject result) {
-             // processing data
+                Log.e("response", result.toString());
             }
 
             @Override
             public void onFailure(Throwable throwable) {
-
+                throwable.printStackTrace();
             }
         });
+ 
 ````
 or register listener
 ```java
-querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
+querySearch.registerOnPointListener(new QuerySearch.OnCallbackLocation() {
             @Override
             public void onSuccess(JsonObject result) {
              // processing data
@@ -38,16 +39,39 @@ querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
             }
         });
 ````
-To get the values out of the QuerySearch, there’s a sendRequest method with the street parameter, example:
-
-
-```java
-search.getLocationRequest(type, param);
-````
-###type 
+_search.getLocationRequest(type, param);_
+### type 
 *  get_street - unique identifier of street
 *  get_object - Get company branches
-*  city       - Get city by id
+*  city       - Get info by city
+### param
+* id(filter by id city,get_street,get_object) 
+* name( filter by name,get_street)
+
+To get the values out of the QuerySearch, there’s a sendRequest method with the street parameter, example:
+#### Type city
+```java
+Map m = new HashMap<>();
+m.put("id", "3157469661");
+search.getLocationRequest("city", m);
+
+````
+#### Type get_street
+```java
+Map m = new HashMap<>();
+m.put("id", "30622244");
+m.put("number", "1");
+search.getLocationRequest("get_street", m);
+
+````
+
+#### Type get_object
+```java
+Map m = new HashMap<>();
+m.put("id", "144655");
+search.getLocationRequest("get_object", m);
+
+````
 
 # Cancel a request:
 To cancel a request, call onCancelRequest() on your Request object. Once cancelled your response handler will never be called. What this means in practice is that you can cancel all of your pending requests in your activity's onStop() method and you don't have to litter your response handlers with checks for getActivity() == null, whether onSaveInstanceState() has been called already, or other defensive boilerplate.
@@ -57,18 +81,6 @@ Here is an example :
 1. Define object and add it to your requests.
 ```java
 QuerySearch querySearch;  // Assume this exists.
-
-querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
-            @Override
-            public void onSuccess(JsonObject result) {
-             // processing data
-            }
-
-            @Override
-            public void onFailure(Throwable throwable) {
-
-            }
-        });
 ````
 
 2.In your activity's onStop() method, cancel all requests that have this object.
