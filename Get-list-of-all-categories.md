@@ -1,4 +1,4 @@
-More information about request,response and other [search street](https://map.md/api/documentation/#search-group-get)
+More information about request,response and other [search street](https://map.md/api/documentation/#companies-cagetories-list-get)
 
 # Add the INTERNET permission
 
@@ -8,40 +8,51 @@ To use Map query, you must add the
 ```
 to your app's manifest. Without this, your app won't be able to connect to the network.
 
-# Use Map QuerySearch
+# Use Map Get all types of companies
 
-You can also handle a single type of event, if that's all you're interested in:
+Listener Exemple:
+
 ```java
-   QuerySearch search = new QuerySearch(new QuerySearch.OnCallbackResult() {
+   QueryCategory queryCategory = new QueryCategory(new QueryCategory.OnCallbackResult() {
+
             @Override
-            public void onSuccess(JsonObject result) {
-             // processing data
+            public void onSuccess(JsonArray result, int statusCode) {
+                
             }
 
             @Override
             public void onFailure(Throwable throwable) {
-
+                
             }
         });
 ````
 or register listener
 ```java
-querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
+ queryCategory.registerOnCategoryListener( new QueryCategory.OnCallbackResult())
+````
+To get the values out of the QueryCategory, there’s a sendRequest, example:
+
+```java
+ queryCategory.getAllCategory();
+
+````
+# Use Get companies by category ID
+```java
+   QueryCategory queryCategory = new QueryCategory(new QueryCategory.OnCallbackResultItem() {
+
             @Override
-            public void onSuccess(JsonObject result) {
-             // processing data
+            public void onSuccess(JsonObject result, int statusCode) {
+               
             }
 
             @Override
             public void onFailure(Throwable throwable) {
-
+               
             }
         });
 ````
-To get the values out of the QuerySearch, there’s a sendRequest method with the street parameter, example:
-
 ```java
-search.sendRequest("calea orheiului");
+queryCategory.getListCompanies(id);
 ````
 # Cancel a request:
 To cancel a request, call onCancelRequest() on your Request object. Once cancelled your response handler will never be called. What this means in practice is that you can cancel all of your pending requests in your activity's onStop() method and you don't have to litter your response handlers with checks for getActivity() == null, whether onSaveInstanceState() has been called already, or other defensive boilerplate.
@@ -50,19 +61,9 @@ To take advantage of this behavior, you would typically have to track all in-fli
 Here is an example :
 1. Define object and add it to your requests.
 ```java
-QuerySearch querySearch;  // Assume this exists.
+QueryCategory queryCategory;  // Assume this exists.
 
-querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
-            @Override
-            public void onSuccess(JsonObject result) {
-             // processing data
-            }
 
-            @Override
-            public void onFailure(Throwable throwable) {
-
-            }
-        });
 ````
 
 2.In your activity's onStop() method, cancel all requests that have this object.
@@ -71,8 +72,8 @@ querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
 @Override
 protected void onStop () {
     super.onStop();
-    if (querySearch != null) {
-        querySearch.onCancelRequest();
+    if (queryCategory != null) {
+        queryCategory.onCancelRequest();
     }
 }
 ````
