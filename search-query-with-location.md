@@ -1,4 +1,4 @@
-More information about request,response and other [search street](https://map.md/api/documentation/#search-group-get)
+More information about request,response and other [search street](https://map.md/api/documentation/#geo-location-get-street-get)
 
 # Add the INTERNET permission
 
@@ -40,9 +40,15 @@ querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
 ````
 To get the values out of the QuerySearch, there’s a sendRequest method with the street parameter, example:
 
+
 ```java
-search.sendRequest("calea orheiului");
+search.getLocationRequest(type, param);
 ````
+###type 
+*  get_street - unique identifier of street
+*  get_object - Get company branches
+*  city       - Get city by id
+
 # Cancel a request:
 To cancel a request, call onCancelRequest() on your Request object. Once cancelled your response handler will never be called. What this means in practice is that you can cancel all of your pending requests in your activity's onStop() method and you don't have to litter your response handlers with checks for getActivity() == null, whether onSaveInstanceState() has been called already, or other defensive boilerplate.
 
