@@ -1,5 +1,16 @@
 More information about request,response and other [search street](https://map.md/api/documentation/#search-group-get)
 
+# Add the INTERNET permission
+
+To use Map query, you must add the
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+```
+to your app's manifest. Without this, your app won't be able to connect to the network.
+
+# Use Map QuerySearch
+
+You can also handle a single type of event, if that's all you're interested in:
 ```java
    QuerySearch search = new QuerySearch(new QuerySearch.OnCallbackResult() {
             @Override
@@ -15,7 +26,7 @@ More information about request,response and other [search street](https://map.md
 ````
 or register listener
 ```java
-search.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
+querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
             @Override
             public void onSuccess(JsonObject result) {
              // processing data
