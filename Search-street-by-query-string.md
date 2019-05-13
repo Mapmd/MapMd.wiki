@@ -38,7 +38,7 @@ querySearch.registerOnSearchListener(new QuerySearch.OnCallbackResult() {
             }
         });
 ````
-Call function 
+To get the values out of the QuerySearch, there’s a sendRequest method with param street:
 
 ```java
 search.sendRequest("calea orheiului");
